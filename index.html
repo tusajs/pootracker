@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>PoopTracker - учет актов дефекации</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app-container">
+    <header>
+        <div class="header-title">
+            <span class="emoji-icon">💩</span>
+            <h1>PoopTracker</h1>
+        </div>
+        <p class="subtitle">Учёт актов дефекации с честностью</p>
+    </header>
+
+    <main>
+        <!-- Форма добавления записи -->
+        <div class="card form-card">
+            <h2>➕ Новое испражнение</h2>
+            <div class="datetime-info">
+                <div class="info-row">
+                    <span>📅 Дата и время:</span>
+                    <span id="currentDatetime" class="datetime-value">--</span>
+                </div>
+            </div>
+
+            <div class="rating-section">
+                <label>⭐ Оценка «Покака» (0–5 звёзд):</label>
+                <div class="stars-container" id="starRatingWidget"></div>
+                <input type="hidden" id="ratingValue" value="0">
+                <div class="rating-hint" id="ratingHint">Нажмите на звёзды, чтобы оценить</div>
+            </div>
+
+            <div class="comment-section">
+                <label for="commentInput">📝 Комментарий (опционально):</label>
+                <textarea id="commentInput" rows="2" placeholder="Консистенция, ощущения, цвет, запах..."></textarea>
+            </div>
+
+            <div class="photo-section">
+                <label>📸 Фото (необязательно):</label>
+                <div class="photo-controls">
+                    <input type="file" id="photoInput" accept="image/jpeg, image/png, image/webp">
+                    <div id="photoPreview" class="photo-preview"></div>
+                </div>
+                <small class="hint-text">Максимум 1 фото, хранится локально (Base64)</small>
+            </div>
+
+            <button id="addBtn" class="btn-primary">✅ Добавить акт дефекации</button>
+        </div>
+
+        <!-- Секция управления данными (экспорт/импорт) -->
+        <div class="card data-actions-card">
+            <h3>📁 Управление данными</h3>
+            <div class="data-buttons">
+                <button id="exportBtn" class="btn-secondary">📤 Экспортировать данные (JSON)</button>
+                <label for="importFileInput" class="btn-secondary import-label">📥 Импортировать данные</label>
+                <input type="file" id="importFileInput" accept=".json" style="display: none;">
+                <button id="clearAllBtn" class="btn-danger">🗑️ Очистить всю историю</button>
+            </div>
+            <small class="hint-text">Экспорт сохранит все записи, включая фото (base64). Импорт заменит текущие данные.</small>
+        </div>
+
+        <!-- Список записей -->
+        <div class="entries-header">
+            <h2>📋 История испражнений</h2>
+            <span id="entriesCount" class="badge">0 записей</span>
+        </div>
+        <div id="entriesList" class="entries-list">
+            <div class="empty-state">Пока нет ни одной записи. Добавьте первый акт! 💪</div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Все данные хранятся только в вашем браузере (localStorage)</p>
+    </footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
